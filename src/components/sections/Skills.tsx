@@ -309,8 +309,12 @@ export const Skills: React.FC = () => {
                     ))}
                   </div>
                 ) : (
-                  /* Responsive Grid for Programming, Frontend, 3D Web, Tools */
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                  /* Responsive Grid for Programming, Frontend, Tools */
+                  <div
+                    className={`grid grid-cols-1 sm:grid-cols-2 ${
+                      category.skills.length === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'
+                    } gap-4 sm:gap-6`}
+                  >
                     {category.skills.map((skill) => (
                       <div
                         key={skill.name}

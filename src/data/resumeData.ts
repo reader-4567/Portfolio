@@ -18,7 +18,7 @@ export interface ResumeProjectItem {
 }
 
 export const PROFESSIONAL_SUMMARY =
-  'Computer Science and Engineering student with a strong foundation in programming, web development, database management, and REST APIs. Skilled in C, Python, Java, HTML, CSS, JavaScript, and MySQL, with hands-on experience developing interactive web applications, integrating REST APIs, and building projects such as a GitHub Profile Viewer, e-commerce UI clone, and Tic-Tac-Toe game. Seeking an entry-level software development opportunity to apply technical skills, solve real-world problems, and grow in a professional environment.';
+  'Computer Science and Engineering student with a strong foundation in programming, web development, database management, and REST APIs. Skilled in C, Python, Java, HTML, CSS, JavaScript, React.js, and MySQL, with hands-on experience developing interactive web applications, integrating REST APIs, and building projects such as a GitHub Profile Viewer, e-commerce UI clone, and Tic-Tac-Toe game. Seeking an entry-level software development opportunity to apply technical skills, solve real-world problems, and grow in a professional environment.';
 
 export const EDUCATION: ResumeEducationItem[] = [
   {
@@ -43,7 +43,7 @@ export const EDUCATION: ResumeEducationItem[] = [
 
 export const SKILLS: ResumeSkillItem[] = [
   { category: 'Programming:', value: 'C, Python, Java' },
-  { category: 'Frontend:', value: 'HTML5, CSS3, JavaScript' },
+  { category: 'Frontend:', value: 'HTML5, CSS3, JavaScript, React.js' },
   { category: 'Database:', value: 'MySQL' },
   { category: 'Tools:', value: 'Git, GitHub, VS Code' },
   {
@@ -87,10 +87,10 @@ export const RESUME_PROJECTS: ResumeProjectItem[] = [
 ];
 
 export const CERTIFICATIONS: string[] = [
+  'Infosys Foundation Finishing School for Employability Program – Test Engineer (Grade A)',
   'Merit Certificate on Technical Whiz Quiz',
   'TCS ION Career Edge – Program Professional Program',
   'LinkedIn Learning – Introduction to Web Design and Development',
   'LinkedIn Learning – Python Essential Training',
   'Gen AI Powered Data Analytics Job Simulation',
-  'Infosys Foundation Finishing School for Employability Program – Test Engineer (Grade A)',
 ];

@@ -154,7 +154,7 @@ export const ToolIcon: React.FC<ToolIconProps> = ({ name, className = '', size =
     );
   }
 
-  if (normalized === 'react') {
+  if (normalized === 'react' || normalized === 'reactjs') {
     return (
       <svg
         width={size}

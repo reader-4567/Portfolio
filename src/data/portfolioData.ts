@@ -15,7 +15,7 @@ export const PERSONAL_INFO = {
   githubUrl: 'https://github.com/reader-4567',
   linkedinUrl: 'https://www.linkedin.com/in/sai-kiran-kotla-68136b377',
   status: 'Open to Software Engineering & Python Full Stack Roles',
-  summary: `I am a Computer Science and Engineering student at Sri Indu College of Engineering and Technology, Hyderabad. I have knowledge of C, Python, Java, HTML, CSS, JavaScript, and MySQL. I enjoy building practical projects, strengthening my programming fundamentals, exploring web technologies, and using modern AI tools to support my development workflow.`
+  summary: `I am a Computer Science and Engineering student at Sri Indu College of Engineering and Technology, Hyderabad. I have knowledge of C, Python, Java, HTML, CSS, JavaScript, React.js, and MySQL. I enjoy building practical projects, strengthening my programming fundamentals, exploring web technologies, and using modern AI tools to support my development workflow.`
 };
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
@@ -70,6 +70,13 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         description: 'Knowledge of JavaScript fundamentals, including variables, functions, arrays, objects, conditional statements, loops, and DOM manipulation.',
         tags: ['JavaScript Basics', 'Functions', 'Arrays', 'DOM Manipulation', 'Events'],
         iconKey: 'javascript'
+      },
+      {
+        name: 'React.js',
+        level: 'Frontend Library',
+        description: 'Building component-based user interfaces using JSX, functional components, props, state, and React hooks for interactive web applications.',
+        tags: ['Components', 'JSX', 'Props & State', 'React Hooks'],
+        iconKey: 'react'
       }
     ]
   },

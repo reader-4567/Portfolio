@@ -81,7 +81,7 @@ export const About: React.FC = () => {
               </h3>
 
               <p className={isDark ? 'text-neutral-300' : 'text-neutral-700'}>
-                I have knowledge of <strong>HTML5, CSS3, and JavaScript</strong> for frontend development, along with <strong>MySQL</strong> for working with databases. I enjoy learning how websites work and applying programming concepts through practical projects.
+                I have knowledge of <strong>HTML5, CSS3, JavaScript, and React.js</strong> for frontend development, along with <strong>MySQL</strong> for working with databases. I enjoy learning how websites work and applying programming concepts through practical projects.
               </p>
 
               <p className={`mt-3.5 ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>

@@ -85,7 +85,7 @@ export const Hero: React.FC = () => {
               <span className="text-neutral-500 flex items-center gap-1 mr-1 text-[11px] sm:text-xs">
                 <Terminal size={12} /> Stack:
               </span>
-              {['C', 'Python', 'Java', 'HTML5', 'CSS3', 'JavaScript', 'MySQL', 'Git', 'VS Code', 'Cursor'].map((tech) => (
+              {['C', 'Python', 'Java', 'HTML5', 'CSS3', 'JavaScript', 'React.js', 'MySQL', 'Git', 'VS Code', 'Cursor'].map((tech) => (
                 <span
                   key={tech}
                   className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md border text-[10px] sm:text-[11px] font-mono transition-colors ${
