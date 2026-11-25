@@ -53,6 +53,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               {project.category}
             </span>
             <h3 className="text-2xl font-display font-bold">{project.title}</h3>
+            {project.subtitle && (
+              <p className={`text-xs font-mono mt-0.5 ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
+                {project.subtitle}
+              </p>
+            )}
           </div>
           <button
             type="button"

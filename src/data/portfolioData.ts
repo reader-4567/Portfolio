@@ -70,13 +70,39 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         description: 'Knowledge of JavaScript fundamentals, including variables, functions, arrays, objects, conditional statements, loops, and DOM manipulation.',
         tags: ['JavaScript Basics', 'Functions', 'Arrays', 'DOM Manipulation', 'Events'],
         iconKey: 'javascript'
-      },
+      }
+    ]
+  },
+  {
+    title: 'Frameworks & Libraries',
+    description: 'Modern frontend libraries and CSS frameworks used for building responsive, component-driven web interfaces.',
+    skills: [
       {
         name: 'React.js',
         level: 'Frontend Library',
         description: 'Building component-based user interfaces using JSX, functional components, props, state, and React hooks for interactive web applications.',
         tags: ['Components', 'JSX', 'Props & State', 'React Hooks'],
         iconKey: 'react'
+      },
+      {
+        name: 'Tailwind CSS',
+        level: 'Utility-First CSS Framework',
+        description: 'Styling responsive user interfaces rapidly with utility classes, flexible Flexbox and Grid layouts, custom design tokens, and theme support.',
+        tags: ['Utility Classes', 'Responsive Design', 'Flexbox & Grid', 'Theming'],
+        iconKey: 'tailwindcss'
+      }
+    ]
+  },
+  {
+    title: 'Build Tools',
+    description: 'Frontend build tooling and module bundling used for fast local development and optimized production builds.',
+    skills: [
+      {
+        name: 'Vite',
+        level: 'Frontend Build Tool',
+        description: 'Using Vite for fast development server startup, hot module replacement, and optimized production bundling for React and TypeScript web applications.',
+        tags: ['Dev Server', 'ES Modules', 'Production Bundling', 'Asset Optimization'],
+        iconKey: 'vite'
       }
     ]
   },
@@ -183,6 +209,29 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 export const PROJECTS: Project[] = [
   {
+    id: 'stylelab',
+    title: 'StyleLab',
+    subtitle: 'Interactive CSS Playground',
+    category: 'Frontend Development',
+    shortDescription: 'An interactive CSS learning and development platform that enables developers to experiment with CSS properties, visualize changes in real time and generate reusable code.',
+    fullDescription: 'An interactive CSS learning and development platform that enables developers to experiment with CSS properties, visualize changes in real time and generate reusable code through an intuitive interface.',
+    technologies: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS'],
+    githubUrl: 'https://github.com/reader-4567/StyleLab',
+    featured: true,
+    highlights: [
+      '10 interactive CSS playground modules.',
+      'Real-time visual previews and dynamic CSS code generation.',
+      'Responsive viewport simulation.',
+      'Customizable styling presets.',
+      'Fullscreen editing and resizable panels.',
+      'Persistent user preferences using LocalStorage.',
+      'Interactive educational guides.',
+      'Syntax highlighting.',
+      'HTML and CSS export functionality.'
+    ],
+    imagePlaceholderGradient: 'from-zinc-950 via-neutral-900 to-stone-900'
+  },
+  {
     id: 'ecommerce-ui-clone',
     title: 'E-Commerce UI Clone',
     category: 'Frontend Development',
@@ -195,22 +244,6 @@ export const PROJECTS: Project[] = [
       'Created a product-focused website layout'
     ],
     imagePlaceholderGradient: 'from-neutral-900 via-neutral-800 to-zinc-900'
-  },
-  {
-    id: 'tic-tac-toe',
-    title: 'Tic-Tac-Toe',
-    category: 'JavaScript Project',
-    shortDescription: 'A browser-based Tic-Tac-Toe game with turn-based gameplay and win-condition checking.',
-    fullDescription: 'An interactive implementation of the classic Tic-Tac-Toe game using HTML, CSS, and JavaScript. The project focuses on game logic, player turns, checking winning combinations, and handling game results.',
-    technologies: ['JavaScript', 'HTML5', 'CSS3', 'Game Logic'],
-    githubUrl: 'https://github.com/reader-4567',
-    featured: true,
-    highlights: [
-      'Implemented two-player turn-based gameplay',
-      'Added logic to identify winning combinations and draws',
-      'Created a simple interface for playing and restarting the game'
-    ],
-    imagePlaceholderGradient: 'from-zinc-950 via-neutral-900 to-stone-900'
   },
   {
     id: 'github-profile-viewer',

@@ -694,7 +694,7 @@ export const ResumeSection: React.FC = () => {
                 {SKILLS.map((skill) => (
                   <div
                     key={skill.category}
-                    className="grid grid-cols-1 sm:grid-cols-[125px_1fr] gap-0.5 sm:gap-3"
+                    className="grid grid-cols-1 sm:grid-cols-[182px_1fr] gap-0.5 sm:gap-3"
                   >
                     <span
                       className={`resume-strong-text font-mono font-semibold ${

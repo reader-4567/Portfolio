@@ -3,89 +3,205 @@ import { PROJECTS } from '../../data/portfolioData';
 import { Project } from '../../types';
 import { useTheme } from '../../context/ThemeContext';
 import { ProjectModal } from '../ui/ProjectModal';
-import { Github, ExternalLink, ArrowUpRight, ShoppingBag, Grid3X3, GitBranch, RefreshCw } from 'lucide-react';
+import { Github, ArrowUpRight, ShoppingBag, Sliders, Copy, Check, RotateCcw, GitBranch } from 'lucide-react';
 
-// Interactive mini Tic-Tac-Toe preview widget inside the project card
-function MiniTicTacToe() {
-  const [board, setBoard] = useState<(string | null)[]>(['X', 'O', 'X', null, 'X', null, 'O', null, 'O']);
-  const [turn, setTurn] = useState<'X' | 'O'>('X');
-  const [winner, setWinner] = useState<string | null>(null);
+const STYLELAB_SWATCHES = [
+  { name: 'Cyan', hex: '#06b6d4' },
+  { name: 'Indigo', hex: '#6366f1' },
+  { name: 'Emerald', hex: '#10b981' },
+  { name: 'Amber', hex: '#f59e0b' },
+];
 
-  const checkWinner = (squares: (string | null)[]) => {
-    const lines = [
-      [0, 1, 2], [3, 4, 5], [6, 7, 8],
-      [0, 3, 6], [1, 4, 7], [2, 5, 8],
-      [0, 4, 8], [2, 4, 6]
-    ];
-    for (const [a, b, c] of lines) {
-      if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
-        return squares[a];
-      }
-    }
-    return squares.every(Boolean) ? 'Draw' : null;
-  };
+const STYLELAB_SHADOWS = [
+  { label: 'None', css: 'none' },
+  { label: 'Soft', css: '0 4px 10px rgba(0, 0, 0, 0.22)' },
+  { label: 'Medium', css: '0 8px 18px rgba(6, 182, 212, 0.28)' },
+  { label: 'Deep', css: '0 12px 24px rgba(0, 0, 0, 0.42)' },
+];
 
-  const handleClick = (index: number) => {
-    if (board[index] || winner) return;
-    const newBoard = [...board];
-    newBoard[index] = turn;
-    setBoard(newBoard);
-    const win = checkWinner(newBoard);
-    if (win) {
-      setWinner(win);
-    } else {
-      setTurn(turn === 'X' ? 'O' : 'X');
-    }
-  };
+// Interactive mini StyleLab CSS playground widget inside the project card
+function MiniStyleLab({ isDark }: { isDark: boolean }) {
+  const [borderRadius, setBorderRadius] = useState<number>(12);
+  const [shadowIndex, setShadowIndex] = useState<number>(2);
+  const [swatchIndex, setSwatchIndex] = useState<number>(0);
+  const [copied, setCopied] = useState<boolean>(false);
 
-  const resetGame = (e: React.MouseEvent) => {
+  const activeColor = STYLELAB_SWATCHES[swatchIndex];
+  const activeShadow = STYLELAB_SHADOWS[shadowIndex];
+
+  const generatedCss = `border-radius: ${borderRadius}px;\nbackground: ${activeColor.hex};\nbox-shadow: ${activeShadow.css};`;
+
+  const handleCopy = async (e: React.MouseEvent) => {
     e.stopPropagation();
-    setBoard(Array(9).fill(null));
-    setTurn('X');
-    setWinner(null);
+    try {
+      await navigator.clipboard.writeText(generatedCss);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const handleReset = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setBorderRadius(12);
+    setShadowIndex(2);
+    setSwatchIndex(0);
+    setCopied(false);
   };
 
   return (
-    <div className="w-full h-full p-4 flex flex-col justify-between bg-neutral-950 text-neutral-100 rounded-xl select-none font-mono">
-      <div className="flex items-center justify-between text-[11px] pb-2 border-b border-neutral-800">
-        <span className="text-cyan-400 flex items-center gap-1.5">
-          <Grid3X3 size={13} />
-          {winner ? (winner === 'Draw' ? 'Game Over: Draw' : `Winner: ${winner}!`) : `Turn: Player ${turn}`}
+    <div
+      onClick={(e) => e.stopPropagation()}
+      className={`w-full h-full p-3 flex flex-col justify-between rounded-xl select-none font-mono border ${
+        isDark
+          ? 'bg-neutral-950 text-neutral-100 border-neutral-800/80'
+          : 'bg-neutral-50 text-neutral-900 border-neutral-200'
+      }`}
+    >
+      {/* Mini Toolbar */}
+      <div
+        className={`flex items-center justify-between text-[10px] pb-1.5 border-b ${
+          isDark ? 'border-neutral-800' : 'border-neutral-200'
+        }`}
+      >
+        <span className={`flex items-center gap-1.5 font-semibold ${isDark ? 'text-cyan-400' : 'text-cyan-700'}`}>
+          <Sliders size={12} />
+          StyleLab
         </span>
-        <button
-          type="button"
-          onClick={resetGame}
-          className="flex items-center gap-1 text-[10px] text-neutral-400 hover:text-white px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800"
-        >
-          <RefreshCw size={10} /> Reset
-        </button>
-      </div>
-
-      <div className="grid grid-cols-3 gap-1.5 my-2 max-w-[190px] mx-auto w-full">
-        {board.map((cell, idx) => (
+        <div className="flex items-center gap-1">
           <button
-            key={idx}
             type="button"
-            aria-label={`Tic-Tac-Toe square ${idx + 1}, ${cell ? `contains ${cell}` : 'empty'}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              handleClick(idx);
-            }}
-            className={`w-14 h-14 rounded-lg flex items-center justify-center font-display font-bold text-lg border transition-all ${
-              cell === 'X'
-                ? 'bg-neutral-900 border-cyan-500/50 text-cyan-400 shadow-[0_0_10px_rgba(56,189,248,0.15)]'
-                : cell === 'O'
-                ? 'bg-neutral-900 border-amber-500/50 text-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.15)]'
-                : 'bg-neutral-900/50 border-neutral-800 text-neutral-600 hover:border-neutral-700 hover:bg-neutral-900'
+            onClick={handleCopy}
+            className={`flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded border transition-colors ${
+              copied
+                ? isDark
+                  ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400'
+                  : 'bg-emerald-50 border-emerald-300 text-emerald-700'
+                : isDark
+                ? 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700'
+                : 'bg-white border-neutral-300 text-neutral-700 hover:text-black hover:border-neutral-400'
             }`}
+            aria-label="Copy generated CSS"
           >
-            {cell}
+            {copied ? <Check size={10} /> : <Copy size={10} />}
+            <span>{copied ? 'Copied' : 'Copy CSS'}</span>
           </button>
-        ))}
+          <button
+            type="button"
+            onClick={handleReset}
+            className={`flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded border transition-colors ${
+              isDark
+                ? 'bg-neutral-900 border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-700'
+                : 'bg-white border-neutral-300 text-neutral-600 hover:text-black hover:border-neutral-400'
+            }`}
+            aria-label="Reset CSS playground controls"
+          >
+            <RotateCcw size={10} />
+          </button>
+        </div>
       </div>
 
-      <div className="text-center text-[10px] text-neutral-500">
-        Interactive Logic Demo
+      {/* Controls + Live Preview */}
+      <div className="grid grid-cols-2 gap-2.5 my-1.5 items-center">
+        {/* Controls Column */}
+        <div className="space-y-1.5 text-[10px]">
+          <div>
+            <div className="flex justify-between mb-0.5">
+              <span className={isDark ? 'text-neutral-400' : 'text-neutral-600'}>Radius</span>
+              <span className={isDark ? 'text-neutral-200' : 'text-neutral-800'}>{borderRadius}px</span>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={24}
+              value={borderRadius}
+              onClick={(e) => e.stopPropagation()}
+              onChange={(e) => setBorderRadius(Number(e.target.value))}
+              aria-label="Border radius"
+              className="w-full h-1 accent-cyan-500 cursor-pointer"
+            />
+          </div>
+
+          <div>
+            <div className="flex justify-between mb-0.5">
+              <span className={isDark ? 'text-neutral-400' : 'text-neutral-600'}>Shadow</span>
+              <span className={isDark ? 'text-neutral-200' : 'text-neutral-800'}>{activeShadow.label}</span>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={STYLELAB_SHADOWS.length - 1}
+              value={shadowIndex}
+              onClick={(e) => e.stopPropagation()}
+              onChange={(e) => setShadowIndex(Number(e.target.value))}
+              aria-label="Box shadow intensity"
+              className="w-full h-1 accent-cyan-500 cursor-pointer"
+            />
+          </div>
+
+          <div>
+            <span className={`block mb-1 ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>Background</span>
+            <div className="flex items-center gap-1.5">
+              {STYLELAB_SWATCHES.map((swatch, idx) => (
+                <button
+                  key={swatch.name}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSwatchIndex(idx);
+                  }}
+                  aria-label={`Select ${swatch.name} background`}
+                  style={{ backgroundColor: swatch.hex }}
+                  className={`w-4 h-4 rounded-full transition-transform ${
+                    swatchIndex === idx
+                      ? isDark
+                        ? 'ring-2 ring-white ring-offset-1 ring-offset-neutral-950 scale-110'
+                        : 'ring-2 ring-neutral-900 ring-offset-1 ring-offset-neutral-50 scale-110'
+                      : 'opacity-75 hover:opacity-100'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Live Preview Box */}
+        <div
+          className={`h-[86px] rounded-lg border flex items-center justify-center p-2 ${
+            isDark
+              ? 'bg-neutral-900/70 border-neutral-800'
+              : 'bg-white border-neutral-200'
+          }`}
+        >
+          <div
+            style={{
+              borderRadius: `${borderRadius}px`,
+              backgroundColor: activeColor.hex,
+              boxShadow: activeShadow.css,
+            }}
+            className="w-14 h-14 transition-all duration-150 flex items-center justify-center text-[10px] font-bold text-white tracking-tight"
+          >
+            Preview
+          </div>
+        </div>
+      </div>
+
+      {/* Live Generated CSS Output */}
+      <div
+        className={`px-2 py-1 rounded border text-[9px] leading-tight overflow-hidden ${
+          isDark
+            ? 'bg-neutral-900 border-neutral-800 text-neutral-300'
+            : 'bg-white border-neutral-200 text-neutral-700'
+        }`}
+      >
+        <div className="truncate">
+          <span className={isDark ? 'text-cyan-400' : 'text-cyan-700'}>border-radius:</span> {borderRadius}px;{' '}
+          <span className={isDark ? 'text-cyan-400' : 'text-cyan-700'}>background:</span> {activeColor.hex};
+        </div>
+        <div className="truncate">
+          <span className={isDark ? 'text-cyan-400' : 'text-cyan-700'}>box-shadow:</span> {activeShadow.css};
+        </div>
       </div>
     </div>
   );
@@ -191,8 +307,8 @@ export const Projects: React.FC = () => {
 
   const getCustomPreview = (id: string) => {
     switch (id) {
-      case 'tic-tac-toe':
-        return <MiniTicTacToe />;
+      case 'stylelab':
+        return <MiniStyleLab isDark={isDark} />;
       case 'ecommerce-ui-clone':
         return <EcommercePreview />;
       case 'github-profile-viewer':
@@ -252,9 +368,16 @@ export const Projects: React.FC = () => {
                     </span>
                   </div>
 
-                  <h3 className="text-2xl font-display font-bold group-hover:text-cyan-400 transition-colors">
-                    {project.title}
-                  </h3>
+                  <div>
+                    <h3 className="text-2xl font-display font-bold group-hover:text-cyan-400 transition-colors">
+                      {project.title}
+                    </h3>
+                    {project.subtitle && (
+                      <p className={`text-xs font-mono mt-0.5 ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
+                        {project.subtitle}
+                      </p>
+                    )}
+                  </div>
 
                   <p
                     className={`text-xs sm:text-sm leading-relaxed ${

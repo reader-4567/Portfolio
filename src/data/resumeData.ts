@@ -18,7 +18,7 @@ export interface ResumeProjectItem {
 }
 
 export const PROFESSIONAL_SUMMARY =
-  'Computer Science and Engineering student with a strong foundation in programming, web development, database management, and REST APIs. Skilled in C, Python, Java, HTML, CSS, JavaScript, React.js, and MySQL, with hands-on experience developing interactive web applications, integrating REST APIs, and building projects such as a GitHub Profile Viewer, e-commerce UI clone, and Tic-Tac-Toe game. Seeking an entry-level software development opportunity to apply technical skills, solve real-world problems, and grow in a professional environment.';
+  'Computer Science and Engineering student with a strong foundation in programming, web development, database management, and REST APIs. Skilled in C, Python, Java, HTML, CSS, JavaScript, React.js, and MySQL, with hands-on experience developing interactive web applications, integrating REST APIs, and building projects such as StyleLab (an interactive CSS playground), GitHub Profile Viewer, and an e-commerce UI clone. Seeking an entry-level software development opportunity to apply technical skills, solve real-world problems, and grow in a professional environment.';
 
 export const EDUCATION: ResumeEducationItem[] = [
   {
@@ -43,7 +43,9 @@ export const EDUCATION: ResumeEducationItem[] = [
 
 export const SKILLS: ResumeSkillItem[] = [
   { category: 'Programming:', value: 'C, Python, Java' },
-  { category: 'Frontend:', value: 'HTML5, CSS3, JavaScript, React.js' },
+  { category: 'Frontend:', value: 'HTML5, CSS3, JavaScript' },
+  { category: 'Frameworks & Libraries:', value: 'React.js, Tailwind CSS' },
+  { category: 'Build Tools:', value: 'Vite' },
   { category: 'Database:', value: 'MySQL' },
   { category: 'Tools:', value: 'Git, GitHub, VS Code' },
   {
@@ -55,6 +57,16 @@ export const SKILLS: ResumeSkillItem[] = [
 
 export const RESUME_PROJECTS: ResumeProjectItem[] = [
   {
+    title: 'StyleLab – Interactive CSS Playground',
+    technologies: 'React.js, JavaScript, HTML5, CSS3, Tailwind CSS',
+    descriptions: [
+      'Developed an interactive CSS learning and development platform featuring 10 playground modules with real-time visual previews and dynamic CSS code generation.',
+      'Implemented responsive viewport simulation, customizable presets, fullscreen editing, resizable panels and persistent preferences using LocalStorage.',
+      'Integrated interactive educational guides, syntax highlighting and HTML/CSS export functionality.',
+    ],
+    github: 'https://github.com/reader-4567/StyleLab',
+  },
+  {
     title: 'Amazon Clone UI',
     technologies: 'HTML5, CSS3',
     descriptions: [
@@ -63,16 +75,6 @@ export const RESUME_PROJECTS: ResumeProjectItem[] = [
       "Recreated Amazon's layout with CSS styling, hover effects, product cards, and dropdown menus.",
     ],
     github: 'https://github.com/reader-4567/Amazon-UI-Clone',
-  },
-  {
-    title: 'Tic-Tac-Toe Game',
-    technologies: 'HTML5, CSS3, JavaScript',
-    descriptions: [
-      'Developed an interactive Tic-Tac-Toe game using HTML5, CSS3, and JavaScript.',
-      'Implemented game logic to detect wins, draws, and player turns.',
-      'Added a restart feature to reset the game board.',
-    ],
-    github: 'https://github.com/reader-4567/Tic-Tac-Toe',
   },
   {
     title: 'GitHub Profile Viewer',

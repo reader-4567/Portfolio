@@ -508,7 +508,13 @@ function measureOrRenderResume(
 
   const skillPt = fs(9.4);
   const skillStep = lh(skillPt, 1.38);
-  const skillLabelWidth = 31 * fontScale;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(skillPt);
+  const maxSkillLabelWidth = SKILLS.reduce(
+    (maxWidth, skill) => Math.max(maxWidth, doc.getTextWidth(skill.category)),
+    0
+  );
+  const skillLabelWidth = Math.max(31 * fontScale, maxSkillLabelWidth + 3.5 * fontScale);
   const skillValueX = MARGIN_LEFT + skillLabelWidth;
   const skillValueMaxWidth = RIGHT_EDGE - skillValueX;
 
@@ -701,8 +707,8 @@ export function buildResumePdfDoc(): jsPDF {
     sectionGap: baseMetrics.sectionGap + (remainingSpace * 0.56) / 5,
     educationItemGap: baseMetrics.educationItemGap + (remainingSpace * 0.12) / 2,
     projectItemGap: baseMetrics.projectItemGap + (remainingSpace * 0.16) / 2,
-    certificationItemGap: baseMetrics.certificationItemGap + (remainingSpace * 0.10) / 5,
-    skillRowGap: baseMetrics.skillRowGap + (remainingSpace * 0.06) / 4,
+    certificationItemGap: baseMetrics.certificationItemGap + (remainingSpace * 0.10) / Math.max(1, CERTIFICATIONS.length - 1),
+    skillRowGap: baseMetrics.skillRowGap + (remainingSpace * 0.06) / Math.max(1, SKILLS.length - 1),
   };
 
   doc.setFillColor(255, 255, 255);

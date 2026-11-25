@@ -5,19 +5,28 @@ import { ToolIcon } from '../ui/ToolIcons';
 import {
   Code2,
   Layout,
+  Layers,
+  Zap,
   Database as DatabaseIcon,
   Wrench,
   Bot,
+  type LucideIcon,
 } from 'lucide-react';
+
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  'Programming Languages': Code2,
+  'Frontend Development': Layout,
+  'Frameworks & Libraries': Layers,
+  'Build Tools': Zap,
+  Database: DatabaseIcon,
+  'Development Tools': Wrench,
+  'AI Tools & Platforms': Bot,
+};
 
 export const Skills: React.FC = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const [selectedCategory, setSelectedCategory] = useState<number | 'all'>('all');
-
-  // Category icons mapping:
-  // 0: Programming Languages, 1: Frontend Development, 2: Database, 3: Development Tools, 4: AI Tools & Platforms
-  const categoryIcons = [Code2, Layout, DatabaseIcon, Wrench, Bot];
 
   const displayedCategories =
     selectedCategory === 'all'
@@ -71,7 +80,7 @@ export const Skills: React.FC = () => {
           </button>
 
           {SKILL_CATEGORIES.map((cat, idx) => {
-            const Icon = categoryIcons[idx] || Code2;
+            const Icon = CATEGORY_ICONS[cat.title] || Code2;
             const isSelected = selectedCategory === idx;
             return (
               <button
@@ -99,12 +108,9 @@ export const Skills: React.FC = () => {
         {/* Categories Stack */}
         <div className="space-y-8 sm:space-y-12">
           {displayedCategories.map((category) => {
-            const catIndexInFull = SKILL_CATEGORIES.findIndex(
-              (c) => c.title === category.title
-            );
-            const Icon = categoryIcons[catIndexInFull] || Code2;
+            const Icon = CATEGORY_ICONS[category.title] || Code2;
             const isAiCategory = category.title.includes('AI');
-            const isDatabaseCategory = category.title === 'Database';
+            const isFeaturedSingleCategory = !isAiCategory && category.skills.length === 1;
 
             return (
               <div
@@ -244,8 +250,8 @@ export const Skills: React.FC = () => {
                       );
                     })}
                   </div>
-                ) : isDatabaseCategory ? (
-                  /* Dedicated Featured Database Showcase Card */
+                ) : isFeaturedSingleCategory ? (
+                  /* Dedicated Featured Single-Technology Showcase Card */
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
                     {category.skills.map((skill) => (
                       <div
@@ -312,7 +318,9 @@ export const Skills: React.FC = () => {
                   /* Responsive Grid for Programming, Frontend, Tools */
                   <div
                     className={`grid grid-cols-1 sm:grid-cols-2 ${
-                      category.skills.length === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'
+                      category.skills.length === 2 || category.skills.length === 4
+                        ? 'lg:grid-cols-2'
+                        : 'lg:grid-cols-3'
                     } gap-4 sm:gap-6`}
                   >
                     {category.skills.map((skill) => (
