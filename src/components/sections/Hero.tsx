@@ -1,12 +1,27 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import { useTheme } from '../../context/ThemeContext';
 import { HeroScene } from '../3d/HeroScene';
-import { ArrowDown, Github, Linkedin, FileText, Sparkles, MapPin, Terminal } from 'lucide-react';
+import { downloadPublicResume, getPublicResumeUrl } from '../../utils/resumePdf';
+import { ArrowDown, Github, Linkedin, FileText, MapPin, Terminal } from 'lucide-react';
 
 export const Hero: React.FC = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
+  const [isDownloading, setIsDownloading] = useState(false);
+
+  const publicResumeUrl = getPublicResumeUrl();
+
+  const handleDownloadResume = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (isDownloading) return;
+    setIsDownloading(true);
+    try {
+      await downloadPublicResume();
+    } finally {
+      setIsDownloading(false);
+    }
+  };
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -114,9 +129,10 @@ export const Hero: React.FC = () => {
                 <ArrowDown size={14} />
               </button>
 
-              <button
-                type="button"
-                onClick={() => scrollTo('resume')}
+              <a
+                href={publicResumeUrl}
+                download="Resume_Public.pdf"
+                onClick={handleDownloadResume}
                 className={`w-full xs:w-auto px-4 sm:px-5 py-3 rounded-xl font-medium text-xs sm:text-sm border flex items-center justify-center gap-2 transition-all duration-200 ${
                   isDark
                     ? 'border-neutral-700 hover:border-neutral-500 bg-neutral-900/60 text-neutral-200 hover:text-white'
@@ -124,8 +140,8 @@ export const Hero: React.FC = () => {
                 }`}
               >
                 <FileText size={14} />
-                <span>Download Resume</span>
-              </button>
+                <span>{isDownloading ? 'Preparing PDF...' : 'Download Resume'}</span>
+              </a>
 
               <a
                 href={PERSONAL_INFO.githubUrl}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import {
   PROFESSIONAL_SUMMARY,
@@ -7,7 +7,11 @@ import {
   RESUME_PROJECTS,
   CERTIFICATIONS,
 } from '../../data/resumeData';
-import { downloadResumePdf } from '../../utils/resumePdf';
+import {
+  downloadPublicResume,
+  fetchVerifiedPublicResume,
+  getPublicResumeUrl,
+} from '../../utils/resumePdf';
 import { useTheme } from '../../context/ThemeContext';
 import {
   Download,
@@ -15,6 +19,7 @@ import {
   Terminal,
   MapPin,
   Mail,
+  ExternalLink,
   Loader2,
   AlertCircle,
   X,
@@ -68,8 +73,57 @@ export const ResumeSection: React.FC = () => {
   const isDark = theme === 'dark';
 
   const [activeTab, setActiveTab] = useState<'sheet' | 'text'>('sheet');
-  const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const [pdfError, setPdfError] = useState<string | null>(null);
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
+
+  const publicResumeUrl = getPublicResumeUrl();
+  const [viewResumeUrl, setViewResumeUrl] = useState<string>(publicResumeUrl);
+
+  useEffect(() => {
+    let active = true;
+    let createdBlobUrl: string | null = null;
+
+    const prepareVerifiedPdf = async () => {
+      const { blob, staticVerified } = await fetchVerifiedPublicResume();
+      if (!active) return;
+
+      const isEmbeddedPreview =
+        typeof window !== 'undefined' &&
+        (window.self !== window.top || window.location.hostname.endsWith('.run.app'));
+
+      if (!staticVerified || isEmbeddedPreview) {
+        createdBlobUrl = URL.createObjectURL(blob);
+        setViewResumeUrl(createdBlobUrl);
+      } else {
+        setViewResumeUrl(publicResumeUrl);
+      }
+    };
+
+    prepareVerifiedPdf();
+
+    return () => {
+      active = false;
+      if (createdBlobUrl) {
+        URL.revokeObjectURL(createdBlobUrl);
+      }
+    };
+  }, [publicResumeUrl]);
+
+  const handleDownloadResume = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (isDownloadingPdf) return;
+
+    setIsDownloadingPdf(true);
+    setPdfError(null);
+    try {
+      await downloadPublicResume();
+    } catch (error) {
+      console.error('Resume download error:', error);
+      setPdfError('Unable to download Resume_Public.pdf automatically. Please try View Resume or Print Resume.');
+    } finally {
+      setIsDownloadingPdf(false);
+    }
+  };
 
   const ensureSheetRendered = async (): Promise<HTMLElement | null> => {
     if (activeTab !== 'sheet') {
@@ -100,34 +154,6 @@ export const ResumeSection: React.FC = () => {
 
       window.setTimeout(check, 25);
     });
-  };
-
-  /* =======================================================
-     DOWNLOAD TEXT-BASED SINGLE-PAGE A4 PDF
-  ======================================================= */
-
-  const handleDownloadPdf = async () => {
-    if (isGeneratingPdf) return;
-
-    setIsGeneratingPdf(true);
-    setPdfError(null);
-
-    try {
-      downloadResumePdf();
-    } catch (error) {
-      console.error('PDF generation error:', error);
-
-      const message =
-        error instanceof Error
-          ? error.message
-          : 'An unexpected PDF generation error occurred.';
-
-      setPdfError(
-        `Unable to generate PDF download (${message}). Please try again or use Print Resume.`
-      );
-    } finally {
-      setIsGeneratingPdf(false);
-    }
   };
 
   /* =======================================================
@@ -379,8 +405,7 @@ export const ResumeSection: React.FC = () => {
             <button
               type="button"
               onClick={handlePrint}
-              disabled={isGeneratingPdf}
-              className={`px-4 py-2.5 rounded-xl border text-xs font-mono flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-60 ${
+              className={`px-4 py-2.5 rounded-xl border text-xs font-mono flex items-center gap-2 transition-colors cursor-pointer ${
                 isDark
                   ? 'border-neutral-800 hover:bg-neutral-900 text-neutral-300'
                   : 'border-neutral-200 hover:bg-neutral-100 text-neutral-700'
@@ -390,28 +415,42 @@ export const ResumeSection: React.FC = () => {
               <span>Print Resume</span>
             </button>
 
-            <button
-              type="button"
-              onClick={handleDownloadPdf}
-              disabled={isGeneratingPdf}
-              className={`px-5 py-2.5 rounded-xl border text-xs font-mono font-medium flex items-center gap-2 transition-all cursor-pointer disabled:opacity-60 ${
+            <a
+              href={viewResumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`px-4 py-2.5 rounded-xl border text-xs font-mono flex items-center gap-2 transition-colors cursor-pointer ${
+                isDark
+                  ? 'border-neutral-800 hover:bg-neutral-900 text-neutral-300'
+                  : 'border-neutral-200 hover:bg-neutral-100 text-neutral-700'
+              }`}
+            >
+              <ExternalLink size={14} />
+              <span>View Resume</span>
+            </a>
+
+            <a
+              href={publicResumeUrl}
+              download="Resume_Public.pdf"
+              onClick={handleDownloadResume}
+              className={`px-5 py-2.5 rounded-xl border text-xs font-mono font-medium flex items-center gap-2 transition-all cursor-pointer ${
                 isDark
                   ? 'bg-neutral-100 hover:bg-white text-neutral-950 border-neutral-100'
                   : 'bg-neutral-900 hover:bg-black text-white border-neutral-900'
               }`}
             >
-              {isGeneratingPdf ? (
+              {isDownloadingPdf ? (
                 <>
                   <Loader2 size={14} className="animate-spin" />
-                  <span>Generating PDF...</span>
+                  <span>Preparing PDF...</span>
                 </>
               ) : (
                 <>
                   <Download size={14} />
-                  <span>Download Resume PDF</span>
+                  <span>Download Resume</span>
                 </>
               )}
-            </button>
+            </a>
           </div>
         </div>
 

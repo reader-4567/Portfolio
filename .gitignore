@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+Resume_Private.pdf
+**/Resume_Private.pdf

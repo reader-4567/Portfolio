@@ -319,9 +319,10 @@ function measureOrRenderResume(
     label: string;
     value: string;
     url?: string;
+    span?: 1 | 2;
   }
 
-  const contactGrid: [ContactItemSpec, ContactItemSpec][] = [
+  const contactGrid: ContactItemSpec[][] = [
     [
       {
         kind: 'email',
@@ -365,6 +366,7 @@ function measureOrRenderResume(
 
     row.forEach((item, colIdx) => {
       const colX = colPositions[colIdx];
+      const itemWidth = item.span === 2 ? CONTENT_WIDTH : colWidth;
       const textStartX = colX + iconSize + iconTextGap;
 
       doc.setFont('helvetica', 'bold');
@@ -372,8 +374,8 @@ function measureOrRenderResume(
       const labelW = doc.getTextWidth(item.label);
 
       const valueStartX = textStartX + labelW + labelValueGap;
-      const firstLineMaxWidth = colX + colWidth - valueStartX;
-      const nextLineMaxWidth = colX + colWidth - textStartX;
+      const firstLineMaxWidth = colX + itemWidth - valueStartX;
+      const nextLineMaxWidth = colX + itemWidth - textStartX;
 
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(contactPt);
@@ -719,7 +721,63 @@ export function buildResumePdfDoc(): jsPDF {
   return doc;
 }
 
+export const PUBLIC_RESUME_FILENAME = 'Resume_Public.pdf';
+
+export function getPublicResumeUrl(): string {
+  const baseUrl = import.meta.env?.BASE_URL || '/';
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  return `${normalizedBase}${PUBLIC_RESUME_FILENAME}`;
+}
+
+function isPdfBinary(buffer: ArrayBuffer): boolean {
+  if (buffer.byteLength < 100) return false;
+  const header = new TextDecoder('ascii').decode(new Uint8Array(buffer.slice(0, 5)));
+  return header === '%PDF-';
+}
+
+export async function fetchVerifiedPublicResume(): Promise<{
+  blob: Blob;
+  staticVerified: boolean;
+}> {
+  const url = getPublicResumeUrl();
+
+  try {
+    const response = await fetch(url, { cache: 'no-store' });
+    if (response.ok) {
+      const contentType = (response.headers.get('content-type') || '').toLowerCase();
+      const buffer = await response.arrayBuffer();
+      if (isPdfBinary(buffer) && !contentType.includes('text/html')) {
+        return {
+          blob: new Blob([buffer], { type: 'application/pdf' }),
+          staticVerified: true,
+        };
+      }
+    }
+  } catch {
+    // Fall back to client-generated public resume PDF blob below
+  }
+
+  const generatedBlob = buildResumePdfDoc().output('blob');
+  return {
+    blob: new Blob([generatedBlob], { type: 'application/pdf' }),
+    staticVerified: false,
+  };
+}
+
+export async function downloadPublicResume(): Promise<void> {
+  const { blob } = await fetchVerifiedPublicResume();
+  const blobUrl = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = blobUrl;
+  anchor.download = PUBLIC_RESUME_FILENAME;
+  anchor.rel = 'noopener noreferrer';
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+  window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000);
+}
+
 export function downloadResumePdf(): void {
   const doc = buildResumePdfDoc();
-  doc.save('Kotla_Sai_Kiran_Resume.pdf');
+  doc.save(PUBLIC_RESUME_FILENAME);
 }

@@ -7,7 +7,7 @@ export const PERSONAL_INFO = {
   title: 'Aspiring Python Full Stack Developer',
   headline: 'Building modern web experiences through code and creativity.',
   subheadline: 'Computer Science and Engineering student at Sri Indu College of Engineering and Technology, Hyderabad. Exploring frontend development, programming, databases, and practical software development through hands-on projects.',
-  email: 'kotlasaikiran742@gmail.com',
+  email: 'kotlasaikiran158@gmail.com',
   location: 'Hyderabad, Telangana, India',
   college: 'Sri Indu College of Engineering and Technology',
   degree: 'B.Tech in Computer Science and Engineering',
@@ -43,6 +43,40 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         description: 'Understanding of Java fundamentals and object-oriented programming concepts, including classes, objects, inheritance, encapsulation, and polymorphism.',
         tags: ['Java Basics', 'Classes & Objects', 'Inheritance', 'Encapsulation', 'Polymorphism'],
         iconKey: 'java'
+      }
+    ]
+  },
+  {
+    title: 'Python ML Libraries',
+    description: 'Python libraries for numerical computing, data analysis, data visualization, and machine learning fundamentals.',
+    skills: [
+      {
+        name: 'NumPy',
+        level: 'Learning Fundamentals',
+        description: 'Numerical computing in Python with multidimensional arrays, mathematical operations, and array manipulation.',
+        tags: ['Numerical Computing', 'Multidimensional Arrays', 'Mathematical Operations', 'Array Manipulation'],
+        iconKey: 'numpy'
+      },
+      {
+        name: 'pandas',
+        level: 'Learning Fundamentals',
+        description: 'Data analysis and manipulation in Python using DataFrames, data cleaning, CSV processing, and structured data analysis.',
+        tags: ['Data Analysis & Manipulation', 'DataFrames', 'Data Cleaning', 'CSV Processing', 'Data Analysis'],
+        iconKey: 'pandas'
+      },
+      {
+        name: 'Matplotlib',
+        level: 'Learning Fundamentals',
+        description: 'Data visualization in Python for creating line charts, bar charts, scatter plots, and histograms.',
+        tags: ['Data Visualization', 'Line Charts', 'Bar Charts', 'Scatter Plots', 'Histograms'],
+        iconKey: 'matplotlib'
+      },
+      {
+        name: 'scikit-learn',
+        level: 'Learning Fundamentals',
+        description: 'Machine learning fundamentals in Python including data preprocessing, regression, classification, and model evaluation.',
+        tags: ['Machine Learning', 'Data Preprocessing', 'Regression', 'Classification', 'Model Evaluation'],
+        iconKey: 'scikitlearn'
       }
     ]
   },

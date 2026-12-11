@@ -4,6 +4,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { ToolIcon } from '../ui/ToolIcons';
 import {
   Code2,
+  Cpu,
   Layout,
   Layers,
   Zap,
@@ -15,6 +16,7 @@ import {
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
   'Programming Languages': Code2,
+  'Python ML Libraries': Cpu,
   'Frontend Development': Layout,
   'Frameworks & Libraries': Layers,
   'Build Tools': Zap,

@@ -394,7 +394,7 @@ export const Contact: React.FC = () => {
                 </button>
 
                 <p className="text-[11px] font-mono text-neutral-500 text-center pt-2">
-                  Transparent dispatch: Generates a direct mailto URI to kotlasaikiran742@gmail.com without intermediate third-party brokers.
+                  Transparent dispatch: Generates a direct mailto URI to {PERSONAL_INFO.email} without intermediate third-party brokers.
                 </p>
               </form>
             </div>
