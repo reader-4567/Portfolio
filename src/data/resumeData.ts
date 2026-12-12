@@ -43,10 +43,6 @@ export const EDUCATION: ResumeEducationItem[] = [
 
 export const SKILLS: ResumeSkillItem[] = [
   { category: 'Programming:', value: 'C, Python, Java' },
-  {
-    category: 'Python ML Libraries:',
-    value: 'NumPy, pandas, Matplotlib, scikit-learn',
-  },
   { category: 'Frontend:', value: 'HTML5, CSS3, JavaScript' },
   { category: 'Frameworks & Libraries:', value: 'React.js, Tailwind CSS' },
   { category: 'Build Tools:', value: 'Vite' },

@@ -47,40 +47,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ]
   },
   {
-    title: 'Python ML Libraries',
-    description: 'Python libraries for numerical computing, data analysis, data visualization, and machine learning fundamentals.',
-    skills: [
-      {
-        name: 'NumPy',
-        level: 'Learning Fundamentals',
-        description: 'Numerical computing in Python with multidimensional arrays, mathematical operations, and array manipulation.',
-        tags: ['Numerical Computing', 'Multidimensional Arrays', 'Mathematical Operations', 'Array Manipulation'],
-        iconKey: 'numpy'
-      },
-      {
-        name: 'pandas',
-        level: 'Learning Fundamentals',
-        description: 'Data analysis and manipulation in Python using DataFrames, data cleaning, CSV processing, and structured data analysis.',
-        tags: ['Data Analysis & Manipulation', 'DataFrames', 'Data Cleaning', 'CSV Processing', 'Data Analysis'],
-        iconKey: 'pandas'
-      },
-      {
-        name: 'Matplotlib',
-        level: 'Learning Fundamentals',
-        description: 'Data visualization in Python for creating line charts, bar charts, scatter plots, and histograms.',
-        tags: ['Data Visualization', 'Line Charts', 'Bar Charts', 'Scatter Plots', 'Histograms'],
-        iconKey: 'matplotlib'
-      },
-      {
-        name: 'scikit-learn',
-        level: 'Learning Fundamentals',
-        description: 'Machine learning fundamentals in Python including data preprocessing, regression, classification, and model evaluation.',
-        tags: ['Machine Learning', 'Data Preprocessing', 'Regression', 'Classification', 'Model Evaluation'],
-        iconKey: 'scikitlearn'
-      }
-    ]
-  },
-  {
     title: 'Frontend Development',
     description: 'Fundamentals of building and styling web pages using frontend technologies.',
     skills: [
